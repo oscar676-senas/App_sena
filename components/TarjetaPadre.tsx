@@ -37,9 +37,22 @@ export default function TarjetaPadre({
         </ThemedText>
 
         <View style={styles.filaControles}>
-          <Boton titulo="-" onPress={decrementar} />
-          <ThemedText style={styles.cantidad}>{cantidad}</ThemedText>
-          <Boton titulo="+" onPress={incrementar} />
+          <Boton
+            titulo="-"
+            accessibilityLabel="Disminuir cantidad"
+            onPress={decrementar}
+          />
+          <ThemedText
+            accessibilityLabel={`Cantidad: ${cantidad}`}
+            style={styles.cantidad}
+          >
+            {cantidad}
+          </ThemedText>
+          <Boton
+            titulo="+"
+            accessibilityLabel="Aumentar cantidad"
+            onPress={incrementar}
+          />
         </View>
       </ThemedView>
 
@@ -50,7 +63,11 @@ export default function TarjetaPadre({
         <ThemedText style={styles.resumenTexto}>
           Cantidad total: {cantidad}
         </ThemedText>
-        <ThemedText type="defaultSemiBold" style={styles.total}>
+        <ThemedText
+          type="defaultSemiBold"
+          themeColor="accent"
+          style={styles.total}
+        >
           Total a pagar: $ {totalFormateado} COP
         </ThemedText>
       </ThemedView>
@@ -124,6 +141,5 @@ const styles = StyleSheet.create({
   total: {
     fontSize: 16,
     fontWeight: "bold",
-    color: "#059669",
   },
 });
