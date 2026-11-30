@@ -16,10 +16,10 @@ export default function Boton({ titulo, onPress }: BotonProps) {
 
 const styles = StyleSheet.create({
   boton: {
-    backgroundColor: "#2563EB",
-    paddingVertical: 10,
-    paddingHorizontal: 18,
-    borderRadius: 8,
+    backgroundColor: "#2e7d32",
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 5,
     alignItems: "center",
     justifyContent: "center",
   },

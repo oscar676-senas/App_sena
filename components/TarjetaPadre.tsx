@@ -3,25 +3,31 @@ import { StyleSheet, Text, View } from "react-native";
 import Boton from "./Boton";
 
 type TarjetaPadreProps = {
+  nombreProducto?: string;
   precioUnitario?: number;
 };
 
-export default function TarjetaPadre({ precioUnitario = 15000 }: TarjetaPadreProps) {
+export default function TarjetaPadre({
+  nombreProducto = "Productos unitarios",
+  precioUnitario = 15000,
+}: TarjetaPadreProps) {
   const [cantidad, setCantidad] = useState<number>(1);
 
   const incrementar = () => setCantidad((prev) => prev + 1);
   const decrementar = () => setCantidad((prev) => (prev > 0 ? prev - 1 : 0));
 
   const valorTotal = cantidad * precioUnitario;
+  const precioFormateado = precioUnitario.toLocaleString("es-CO");
+  const totalFormateado = valorTotal.toLocaleString("es-CO");
 
   return (
     <View style={styles.contenedorPrincipal}>
       <Text style={styles.titulo}>App Sena</Text>
 
       <View style={styles.tarjeta}>
-        <Text style={styles.subtitulo}>Productos unitarios</Text>
+        <Text style={styles.subtitulo}>{nombreProducto}</Text>
         <Text style={styles.precioRef}>
-          Valor unitario: ${precioUnitario.toLocaleString("es-CO")}
+          $ {precioFormateado} COP
         </Text>
 
         <View style={styles.filaControles}>
@@ -29,9 +35,13 @@ export default function TarjetaPadre({ precioUnitario = 15000 }: TarjetaPadrePro
           <Text style={styles.cantidad}>{cantidad}</Text>
           <Boton titulo="+" onPress={incrementar} />
         </View>
+      </View>
 
+      <View style={styles.resumenCard}>
+        <Text style={styles.resumenTitulo}>Resumen del Pedido</Text>
+        <Text style={styles.resumenTexto}>Cantidad total: {cantidad}</Text>
         <Text style={styles.total}>
-          Valor total: ${valorTotal.toLocaleString("es-CO")}
+          Total a pagar: $ {totalFormateado} COP
         </Text>
       </View>
     </View>
@@ -41,10 +51,9 @@ export default function TarjetaPadre({ precioUnitario = 15000 }: TarjetaPadrePro
 const styles = StyleSheet.create({
   contenedorPrincipal: {
     flex: 1,
-    justifyContent: "flex-start",
+    justifyContent: "center",
     alignItems: "center",
-    paddingTop: 80,
-    paddingHorizontal: 20,
+    padding: 20,
     backgroundColor: "#F3F4F6",
   },
   titulo: {
@@ -52,7 +61,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#111827",
     textAlign: "center",
-    marginBottom: 32,
+    marginBottom: 20,
   },
   tarjeta: {
     width: "100%",
@@ -62,6 +71,8 @@ const styles = StyleSheet.create({
     padding: 24,
     alignItems: "center",
     elevation: 3,
+    borderWidth: 1,
+    borderColor: "#ccc",
   },
   subtitulo: {
     fontSize: 20,
@@ -71,27 +82,45 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   precioRef: {
-    fontSize: 14,
+    fontSize: 16,
     color: "#6B7280",
-    marginBottom: 20,
+    marginVertical: 10,
   },
   filaControles: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    width: "75%",
-    marginBottom: 24,
+    justifyContent: "center",
+    gap: 15,
+    backgroundColor: "transparent",
   },
   cantidad: {
-    fontSize: 22,
-    fontWeight: "bold",
+    fontSize: 18,
     color: "#111827",
-    marginHorizontal: 16,
+    marginHorizontal: 10,
+  },
+  resumenCard: {
+    width: "100%",
+    maxWidth: 360,
+    marginTop: 20,
+    padding: 15,
+    borderRadius: 8,
+    borderStyle: "dashed",
+    borderWidth: 1,
+    borderColor: "#2e7d32",
+    gap: 6,
+  },
+  resumenTitulo: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#111827",
+  },
+  resumenTexto: {
+    fontSize: 16,
+    color: "#111827",
   },
   total: {
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: "bold",
     color: "#059669",
-    textAlign: "center",
   },
 });
