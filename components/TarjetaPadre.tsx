@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { ThemedText } from "../src/components/themed-text";
+import { ThemedView } from "../src/components/themed-view";
 import Boton from "./Boton";
 
 type TarjetaPadreProps = {
@@ -21,30 +23,38 @@ export default function TarjetaPadre({
   const totalFormateado = valorTotal.toLocaleString("es-CO");
 
   return (
-    <View style={styles.contenedorPrincipal}>
-      <Text style={styles.titulo}>App Sena</Text>
+    <ThemedView type="backgroundElement" style={styles.contenedorPrincipal}>
+      <ThemedText type="title" style={styles.titulo}>
+        App Sena
+      </ThemedText>
 
-      <View style={styles.tarjeta}>
-        <Text style={styles.subtitulo}>{nombreProducto}</Text>
-        <Text style={styles.precioRef}>
+      <ThemedView style={styles.tarjeta}>
+        <ThemedText type="defaultSemiBold" style={styles.subtitulo}>
+          {nombreProducto}
+        </ThemedText>
+        <ThemedText themeColor="textSecondary" style={styles.precioRef}>
           $ {precioFormateado} COP
-        </Text>
+        </ThemedText>
 
         <View style={styles.filaControles}>
           <Boton titulo="-" onPress={decrementar} />
-          <Text style={styles.cantidad}>{cantidad}</Text>
+          <ThemedText style={styles.cantidad}>{cantidad}</ThemedText>
           <Boton titulo="+" onPress={incrementar} />
         </View>
-      </View>
+      </ThemedView>
 
-      <View style={styles.resumenCard}>
-        <Text style={styles.resumenTitulo}>Resumen del Pedido</Text>
-        <Text style={styles.resumenTexto}>Cantidad total: {cantidad}</Text>
-        <Text style={styles.total}>
+      <ThemedView type="backgroundElement" style={styles.resumenCard}>
+        <ThemedText type="defaultSemiBold" style={styles.resumenTitulo}>
+          Resumen del Pedido
+        </ThemedText>
+        <ThemedText style={styles.resumenTexto}>
+          Cantidad total: {cantidad}
+        </ThemedText>
+        <ThemedText type="defaultSemiBold" style={styles.total}>
           Total a pagar: $ {totalFormateado} COP
-        </Text>
-      </View>
-    </View>
+        </ThemedText>
+      </ThemedView>
+    </ThemedView>
   );
 }
 
@@ -54,19 +64,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
-    backgroundColor: "#F3F4F6",
   },
   titulo: {
     fontSize: 28,
+    lineHeight: 34,
     fontWeight: "bold",
-    color: "#111827",
     textAlign: "center",
     marginBottom: 20,
   },
   tarjeta: {
     width: "100%",
     maxWidth: 360,
-    backgroundColor: "#FFFFFF",
     borderRadius: 14,
     padding: 24,
     alignItems: "center",
@@ -77,13 +85,11 @@ const styles = StyleSheet.create({
   subtitulo: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#1F2937",
     textAlign: "center",
     marginBottom: 6,
   },
   precioRef: {
     fontSize: 16,
-    color: "#6B7280",
     marginVertical: 10,
   },
   filaControles: {
@@ -95,7 +101,6 @@ const styles = StyleSheet.create({
   },
   cantidad: {
     fontSize: 18,
-    color: "#111827",
     marginHorizontal: 10,
   },
   resumenCard: {
@@ -112,11 +117,9 @@ const styles = StyleSheet.create({
   resumenTitulo: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#111827",
   },
   resumenTexto: {
     fontSize: 16,
-    color: "#111827",
   },
   total: {
     fontSize: 16,
